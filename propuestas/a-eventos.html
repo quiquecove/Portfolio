@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta A · Registro de eventos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3F5F7;
+    --ink: #14202E;
+    --muted: #5B6878;
+    --rule: #D5DBE2;
+    --signal: #1E5EFF;
+    --panel: #14202E;
+    --panel-text: #C9D4E0;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  header.top { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0; }
+  header.top .name { font-weight: 700; text-decoration: none; }
+  header.top nav { display: flex; gap: 28px; font-size: 15px; }
+  header.top nav a { text-decoration: none; color: var(--muted); }
+  header.top nav a:hover { color: var(--ink); }
+
+  .hero { padding: 72px 0 40px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 24px; max-width: 15ch; }
+  .hero p { font-size: 20px; color: var(--muted); max-width: 54ch; margin: 0 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border: 1.5px solid var(--ink); border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 15px; }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+
+  /* El elemento memorable: la carrera como un topic de Kafka */
+  .topic { margin: 48px 0 96px; background: var(--panel); color: var(--panel-text); border-radius: 10px; font-family: var(--mono); font-size: 14px; overflow-x: auto; }
+  .topic-head { display: flex; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid #2A3A4D; color: #8697AA; font-size: 13px; }
+  .topic ol { list-style: none; margin: 0; padding: 10px 0; min-width: 720px; }
+  .topic li { display: grid; grid-template-columns: 40px 80px 170px 1fr; gap: 16px; padding: 7px 22px; }
+  .topic li .off { color: #5F7189; }
+  .topic li .key { color: #8FB3FF; }
+  .topic li .val { color: #E8EEF5; }
+  .topic li.latest { background: #1B2B3E; }
+  .topic li.latest .val::after { content: ""; display: inline-block; width: 8px; height: 15px; background: var(--signal); margin-left: 8px; vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .topic li { opacity: 0; transform: translateY(4px); animation: arrive .35s ease-out forwards; animation-delay: calc(var(--n) * 140ms + 300ms); }
+  @keyframes arrive { to { opacity: 1; transform: none; } }
+
+  section { padding: 0 0 96px; }
+  h2 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 32px; }
+  .job { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--rule); }
+  .job .when { color: var(--muted); font-size: 15px; }
+  .job h3 { margin: 0 0 6px; font-size: 21px; }
+  .job p { margin: 0 0 12px; max-width: 64ch; }
+  .job ul { margin: 0; padding-left: 18px; color: #2E3B4B; max-width: 66ch; }
+  .job li { margin-bottom: 6px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+  .stack li { font-family: var(--mono); font-size: 12.5px; padding: 3px 8px; border: 1px solid var(--rule); border-radius: 4px; color: var(--muted); margin: 0; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  .project { background: var(--paper); padding: 28px; }
+  .project h3 { margin: 0 0 8px; font-size: 20px; }
+  .project p { margin: 0; color: #2E3B4B; font-size: 16px; }
+  .project .award { display: block; margin-top: 12px; font-size: 14px; color: var(--signal); font-weight: 500; }
+
+  @media (max-width: 720px) {
+    header.top nav { display: none; }
+    .job { grid-template-columns: 1fr; gap: 6px; }
+    .projects { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .topic li { animation: none; opacity: 1; transform: none; }
+    .topic li.latest .val::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Enrique Huerta López</a>
+    <nav><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Desarrollo backend para sistemas que se comunican por eventos.</h1>
+    <p>Trabajo en Cognodata construyendo microservicios Java y Spring Boot para una entidad bancaria: flujos de aprobación con jBPM, mensajería con Kafka y despliegues en OpenShift y Kubernetes.</p>
+    <div class="actions">
+      <a class="btn primary" href="#">Descargar CV</a>
+      <a class="btn" href="https://github.com/quiquecove">GitHub</a>
+      <a class="btn" href="#">LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="topic" role="region" aria-label="Trayectoria como registro de eventos">
+    <div class="topic-head"><span>topic: trayectoria.enrique-huerta</span><span>7 eventos</span></div>
+    <ol>
+      <li style="--n:0"><span class="off">0</span><span>2020-09</span><span class="key">estudios.inicio</span><span class="val">CFGM Sistemas Microinformáticos y Redes, nota media 9,45</span></li>
+      <li style="--n:1"><span class="off">1</span><span>2022-03</span><span class="key">empleo.inicio</span><span class="val">Soporte IT en EQA</span></li>
+      <li style="--n:2"><span class="off">2</span><span>2022-09</span><span class="key">estudios.inicio</span><span class="val">CFGS Desarrollo de Aplicaciones Multiplataforma</span></li>
+      <li style="--n:3"><span class="off">3</span><span>2024-03</span><span class="key">empleo.inicio</span><span class="val">Junior Delivery Analyst en Deloitte</span></li>
+      <li style="--n:4"><span class="off">4</span><span>2024-06</span><span class="key">premio.recibido</span><span class="val">Matrícula de Honor en el TFC, nota media 9</span></li>
+      <li style="--n:5"><span class="off">5</span><span>2024-09</span><span class="key">estudios.inicio</span><span class="val">Grado en Ingeniería de Software, U-TAD</span></li>
+      <li class="latest" style="--n:6"><span class="off">6</span><span>2025-12</span><span class="key">empleo.inicio</span><span class="val">Junior Software Developer en Cognodata</span></li>
+    </ol>
+  </div>
+
+  <section id="experiencia">
+    <h2>Experiencia</h2>
+    <article class="job">
+      <div class="when">12/2025 – actualidad</div>
+      <div>
+        <h3>Cognodata</h3>
+        <p>Plataforma de gestión y gobierno de campañas para una entidad bancaria.</p>
+        <ul>
+          <li>Flujos de aprobación con jBPM embebido, integrado de forma asíncrona con Kafka y Avro.</li>
+          <li>Modelo de permisos por rol y operación con SQL Server, Spring y caché Caffeine.</li>
+          <li>Auditoría de acciones de usuario mediante eventos hacia un microservicio dedicado.</li>
+        </ul>
+        <ul class="stack"><li>Java 17</li><li>Spring Boot</li><li>Kafka</li><li>jBPM</li><li>React</li><li>OpenShift</li></ul>
+      </div>
+    </article>
+    <article class="job">
+      <div class="when">03/2024 – 11/2024</div>
+      <div>
+        <h3>Deloitte</h3>
+        <p>Aplicación de gestión y detección de fraude, de principio a fin.</p>
+        <ul class="stack"><li>Angular</li><li>NodeJS</li><li>Jenkins</li><li>Django</li></ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    <div class="projects">
+      <div class="project"><h3>Gestor de tickets</h3><p>Microservicios con Spring Boot, Eureka, API Gateway, Keycloak y Kafka, con frontend en Angular.</p></div>
+      <div class="project"><h3>BeRated</h3><p>Red social Android con Jetpack Compose sobre microservicios Java.</p><span class="award">Matrícula de Honor</span></div>
+      <div class="project"><h3>Comprit-It</h3><p>App Android para listas de la compra con historial, gráficos de gasto y exportación a Excel.</p></div>
+      <div class="project"><h3>Fuel Master</h3><p>Gestión del depósito de combustible del campo de golf La Finca, en Java Swing.</p><span class="award">Mejor proyecto integrador 2022-23</span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

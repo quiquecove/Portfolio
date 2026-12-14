@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta C · Retrato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cobalt: #2238C4;
+    --cobalt-deep: #172A9A;
+    --white: #FFFFFF;
+    --navy: #0E1A4A;
+    --soft: #E7EBFA;
+    --muted: #4B5680;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Familjen Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--navy); background: var(--white); }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  /* El elemento memorable: el nombre a toda anchura con el retrato encajado */
+  .hero { background: var(--cobalt); color: var(--white); overflow: hidden; position: relative; }
+  .hero nav { display: flex; justify-content: flex-end; gap: 28px; padding: 26px 40px 0; font-size: 15px; position: relative; z-index: 3; }
+  .hero nav a { text-decoration: none; opacity: .85; }
+  .hero nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .stage { position: relative; padding: 24px 40px 0; min-height: 640px; }
+  .stage h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(72px, 15.5vw, 240px); line-height: .86; letter-spacing: -0.02em; margin: 0; position: relative; z-index: 1; }
+  .stage h1 span { display: block; }
+  .stage h1 .last { text-align: right; }
+  .stage img { position: absolute; z-index: 2; height: 600px; left: 50%; bottom: 0; transform: translateX(-46%); filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; }
+  .intro { position: absolute; z-index: 3; left: 40px; bottom: 48px; max-width: 30ch; font-size: 19px; line-height: 1.45; }
+  .intro a { display: inline-block; margin-top: 18px; background: var(--white); color: var(--cobalt); padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .intro a:hover { background: var(--navy); color: var(--white); }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+  .statement { padding: 96px 0 72px; }
+  .statement p { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; margin: 0; max-width: 28ch; }
+
+  section { padding: 0 0 96px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 44px; margin: 0 0 24px; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 140px 1fr; gap: 32px; padding: 26px 0; border-top: 1px solid var(--soft); }
+  .timeline .year { font-family: var(--serif); font-size: 46px; line-height: 1; color: var(--cobalt); }
+  .timeline h3 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+  .timeline p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+  .project h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; margin: 0 0 6px; }
+  .project p { margin: 0; color: var(--muted); }
+  .project em { font-style: normal; color: var(--cobalt); font-weight: 600; }
+
+  footer { background: var(--navy); color: var(--soft); padding: 56px 0; }
+  footer p { font-family: var(--serif); font-size: 36px; margin: 0 0 16px; color: var(--white); }
+  footer a { margin-right: 24px; }
+
+  @media (max-width: 760px) {
+    .hero nav { display: none; }
+    .stage { min-height: 560px; padding: 32px 20px 0; }
+    .stage img { height: 380px; transform: translateX(-20%); }
+    .intro { position: relative; left: 0; bottom: 0; padding: 260px 0 32px; z-index: 3; }
+    .timeline li { grid-template-columns: 1fr; gap: 6px; }
+    .projects { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <nav><a href="#trayectoria">Trayectoria</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+    <div class="stage">
+      <h1><span>Enrique</span><span class="last">Huerta</span></h1>
+      <img src="../img/quiquepng.png" alt="Enrique Huerta, con los brazos cruzados">
+      <div class="intro">
+        Desarrollador backend en Madrid. Java, Spring Boot y Kafka para banca.
+        <br><a href="#">Descargar CV</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="statement">
+      <p>Hoy trabajo en Cognodata, en una plataforma de campañas para un banco: flujos de aprobación, permisos por rol y auditoría de cada acción.</p>
+    </div>
+
+    <section id="trayectoria">
+      <h2>Trayectoria</h2>
+      <ol class="timeline">
+        <li><span class="year">2025</span><div><h3>Junior Software Developer en Cognodata</h3><p>Microservicios Java 17 con jBPM y Kafka, frontend React con Module Federation, despliegue en OpenShift y Kubernetes.</p></div></li>
+        <li><span class="year">2024</span><div><h3>Junior Delivery Analyst en Deloitte</h3><p>Aplicación de gestión y detección de fraude con Angular y NodeJS, de principio a fin.</p></div></li>
+        <li><span class="year">2024</span><div><h3>Grado en Ingeniería de Software, U-TAD</h3><p>En pausa desde mi incorporación al trabajo.</p></div></li>
+        <li><span class="year">2022</span><div><h3>CFGS Desarrollo de Aplicaciones Multiplataforma</h3><p>Nota media de 9 y Matrícula de Honor en el proyecto final.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div class="projects">
+        <div class="project"><h3>Gestor de tickets</h3><p>Microservicios con Spring Boot, Keycloak y Kafka detrás de un API Gateway.</p></div>
+        <div class="project"><h3>BeRated</h3><p>Red social Android donde los votos cambian tu puntuación. <em>Matrícula de Honor.</em></p></div>
+        <div class="project"><h3>Comprit-It</h3><p>Listas de la compra con mapas, historial y gráficos de gasto.</p></div>
+        <div class="project"><h3>Fuel Master</h3><p>Control de combustible para el campo de golf La Finca. <em>Mejor proyecto integrador.</em></p></div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="contacto">
+    <div class="wrap">
+      <p>Hablemos.</p>
+      <a href="mailto:ehuelop@gmail.com">ehuelop@gmail.com</a><a href="#">LinkedIn</a><a href="https://github.com/quiquecove">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

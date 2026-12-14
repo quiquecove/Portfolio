@@ -1,0 +1,224 @@
+---
+import { links } from '../data/cv';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+// Cada pieza aparece en el paso indicado por `step`.
+const nodes = [
+  { id: 'react', x: 20, y: 170, w: 124, title: 'React', sub: 'Module Federation', step: 1, hot: false,
+    detail: 'Frontend en React con Module Federation: cada parte de la interfaz se despliega por separado.' },
+  { id: 'ms', x: 200, y: 170, w: 140, title: 'Microservicios', sub: 'Java 17, Spring Boot', step: 1, hot: false,
+    detail: 'Microservicios Java 17 con Spring Boot. Aquí está la lógica de la plataforma de campañas.' },
+  { id: 'sql', x: 200, y: 300, w: 140, title: 'SQL Server', sub: 'permisos por rol', step: 2, hot: true,
+    detail: 'Modelo de permisos por rol y operación: procedimientos almacenados, anotaciones de Spring y caché Caffeine.' },
+  { id: 'bpm', x: 200, y: 40, w: 140, title: 'Aprobaciones', sub: 'jBPM embebido', step: 3, hot: true,
+    detail: 'Flujos de aprobación orquestados con jBPM embebido, integrado de forma asíncrona con Kafka.' },
+  { id: 'kafka', x: 410, y: 170, w: 140, title: 'Kafka', sub: 'Avro, Schema Registry', step: 4, hot: false,
+    detail: 'Mensajería con Apache Kafka. Los eventos viajan en Avro, validados con Schema Registry.' },
+  { id: 'audit', x: 440, y: 300, w: 150, title: 'Auditoría', sub: 'eventos de usuario', step: 5, hot: true,
+    detail: 'Cada acción de usuario genera un evento hacia un microservicio de auditoría.' },
+];
+
+const wires = [
+  { id: 'w-react', d: 'M144 200 H198', step: 1, async: false },
+  { id: 'w-sql', d: 'M270 230 V298', step: 2, async: false },
+  { id: 'w-bpm', d: 'M270 170 V102', step: 3, async: false },
+  { id: 'w-kafka', d: 'M340 200 H408', step: 4, async: true },
+  { id: 'w-bpm-kafka', d: 'M340 70 H480 V168', step: 4, async: true },
+  { id: 'w-audit', d: 'M515 230 V298', step: 5, async: true },
+];
+
+const steps = [
+  { title: 'Una plataforma de campañas para un banco', text: 'Trabajo en las dos capas: la interfaz en React y los microservicios en Java que hay detrás.' },
+  { title: 'Quién puede hacer qué', text: 'Diseñé e implementé el modelo de permisos por rol y operación, con procedimientos almacenados en SQL Server y caché para no consultar la base de datos en cada petición.' },
+  { title: 'Flujos de aprobación', text: 'Las campañas pasan por aprobaciones. Las orquesto con jBPM embebido dentro del propio servicio.' },
+  { title: 'Todo se comunica por eventos', text: 'Los servicios no se llaman entre sí: publican eventos en Kafka, con esquemas Avro que garantizan que todos hablan el mismo idioma.' },
+  { title: 'Cada acción queda registrada', text: 'Lo que hace un usuario se convierte en un evento que llega a un microservicio de auditoría. Trazabilidad completa, sin acoplar servicios.' },
+  { title: 'Y llega a producción', text: 'Pipelines en Azure, despliegue en OpenShift y Kubernetes RKE2, y calidad vigilada con Sonar, JUnit, Mockito y JaCoCo.' },
+];
+---
+
+<section class="story" data-story>
+  <div class="steps">
+    <div class="step intro" data-step="0">
+      <p class="hello">Hola, soy Enrique Huerta</p>
+      <h1>
+        <span class="line"><span>Diseño y construyo</span></span>
+        <span class="line"><span>backends para banca.</span></span>
+      </h1>
+      <p class="lead">Desarrollador Java y Spring Boot en Cognodata, Madrid. Baja y te enseño lo que construyo.</p>
+      <div class="actions">
+        <a class="btn" href={base + links.cv} target="_blank" rel="noopener">Descargar CV</a>
+        <a class="btn ghost" href={links.github} target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </div>
+    {steps.map((s, i) => (
+      <div class="step" data-step={i + 1}>
+        <span class="count">{i + 1} de {steps.length}</span>
+        <h2>{s.title}</h2>
+        <p>{s.text}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="stage">
+    <figure class="diagram" data-diagram data-current="0">
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="arch-title">
+        <title id="arch-title">Esquema de la plataforma en la que trabajo en Cognodata</title>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#1C2A24" />
+          </marker>
+        </defs>
+
+        <rect class="zone" x="174" y="14" width="452" height="372" rx="6" pathLength="1" data-at="6" />
+        <text class="zone-label" x="188" y="378" data-at="6">OpenShift / Kubernetes RKE2</text>
+
+        {wires.map((w) => (
+          <path id={w.id} class:list={['wire', { async: w.async }]} d={w.d} pathLength="1" data-at={w.step} />
+        ))}
+
+        {nodes.map((n) => (
+          <g class:list={['node', { hot: n.hot }]} data-at={n.step} data-detail={n.detail} tabindex="0" role="button" aria-label={`${n.title}: ${n.detail}`}>
+            <rect class="ghost" x={n.x} y={n.y} width={n.w} height="60" />
+            <g class="body">
+              <rect x={n.x} y={n.y} width={n.w} height="60" />
+              <text x={n.x + 12} y={n.y + 26}>{n.title}</text>
+              <text class="sub" x={n.x + 12} y={n.y + 44}>{n.sub}</text>
+            </g>
+          </g>
+        ))}
+
+        {wires.filter((w) => w.async).map((w, i) => (
+          <g class="packets" data-at={w.step}>
+            {[0, 1].map((k) => (
+              <circle r="4.5">
+                <animateMotion dur="1.8s" repeatCount="indefinite" begin={`${k * 0.9 + i * 0.3}s`}>
+                  <mpath href={`#${w.id}`} />
+                </animateMotion>
+              </circle>
+            ))}
+          </g>
+        ))}
+        <g class="packets sync" data-at="1">
+          <circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#w-react" /></animateMotion></circle>
+        </g>
+      </svg>
+      <figcaption data-caption>Pasa el ratón por una pieza para ver qué hice en ella.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .story { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .step { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; max-width: 30rem; }
+  .step h2 { font-size: clamp(28px, 3vw, 38px); margin: 6px 0 14px; }
+  .step p { margin: 0; color: var(--muted); font-size: 18px; }
+  .step .count { font-size: 14px; color: var(--muted); }
+  .step:not(.intro) { opacity: .25; transition: opacity .5s var(--ease); }
+  .step.active { opacity: 1; }
+  .step:last-child { min-height: 100vh; }
+
+  .intro { min-height: calc(100vh - 80px); padding-bottom: 40px; }
+  .hello { margin: 0 0 14px; font-size: 18px; color: var(--muted); }
+  h1 { font-size: clamp(36px, 4vw, 56px); line-height: .98; margin: 0 0 24px; }
+  h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  h1 .line > span { display: block; transform: translateY(105%); animation: rise .9s var(--ease) forwards; }
+  h1 .line:nth-child(2) > span { animation-delay: .12s; }
+  @keyframes rise { to { transform: none; } }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34ch; opacity: 0; animation: fade .8s .5s forwards; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; opacity: 0; animation: fade .8s .65s forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  .scroll-hint { margin-top: 56px; width: 1.5px; height: 64px; background: var(--grid); position: relative; overflow: hidden; }
+  .scroll-hint span { position: absolute; inset: 0; background: var(--ink); animation: drip 1.8s var(--ease) infinite; }
+  @keyframes drip { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+
+  .stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+  .diagram { margin: 0; width: 100%; background: var(--base); border: 1.5px solid var(--ink); padding: 18px 18px 12px; opacity: 0; transform: translateY(16px); animation: settle .9s .3s var(--ease) forwards; }
+  @keyframes settle { to { opacity: 1; transform: none; } }
+  .diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .diagram figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; min-height: 2.6em; transition: color .2s; }
+  .diagram figcaption.live { color: var(--ink); }
+
+  /* Fantasma: el esquema se intuye antes de construirse */
+  .node .ghost { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; transition: opacity .4s; }
+  .node .body { opacity: 0; transform: scale(.86); transform-box: fill-box; transform-origin: center; transition: opacity .45s var(--ease), transform .55s var(--ease); }
+  .node .body rect { fill: var(--base); stroke: var(--ink); stroke-width: 1.5; transition: fill .3s; }
+  .node.hot .body rect { fill: var(--mark); }
+  .node text { font-family: var(--font); font-size: 14px; font-weight: 700; fill: var(--ink); }
+  .node text.sub { font-weight: 400; font-size: 11.5px; fill: var(--muted); }
+  .node.on .body { opacity: 1; transform: none; }
+  .node.on .ghost { opacity: 0; }
+  .node.on { cursor: pointer; outline: none; }
+  .node.on:hover .body rect, .node.on:focus-visible .body rect { stroke-width: 3; }
+  .node.fresh .body rect { animation: pulse 1.2s var(--ease); }
+  @keyframes pulse { 0% { stroke-width: 6; } 100% { stroke-width: 1.5; } }
+
+  .wire { stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .8s var(--ease) .15s, opacity .2s .15s; }
+  .wire.on { stroke-dashoffset: 0; opacity: 1; marker-end: url(#arrow); }
+  .wire.async.on { stroke-dasharray: .03 .025; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -.11; } }
+
+  .packets { opacity: 0; transition: opacity .4s .6s; }
+  .packets.on { opacity: 1; }
+  .packets circle { fill: var(--ink); }
+  .packets:not(.sync) circle { fill: #E8590C; }
+
+  .zone { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease); }
+  .zone.on { stroke-dashoffset: 0; }
+  .zone-label { font-family: var(--font); font-size: 12px; fill: var(--muted); opacity: 0; transition: opacity .4s .8s; }
+  .zone-label.on { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .story { grid-template-columns: 1fr; gap: 0; padding: 0 20px; }
+    .stage { order: -1; top: 0; height: auto; z-index: 2; padding: 10px 0; background: var(--base); grid-row: 2; }
+    .steps { display: contents; }
+    .intro { grid-row: 1; min-height: auto; padding: 48px 0 32px; }
+    .step:not(.intro) { grid-row: auto; min-height: 60vh; justify-content: flex-start; padding-top: 24px; }
+    .diagram { padding: 10px; }
+    .diagram figcaption { display: none; }
+    .scroll-hint { display: none; }
+  }
+</style>
+
+<script>
+  const diagram = document.querySelector<HTMLElement>('[data-diagram]')!;
+  const caption = diagram.querySelector<HTMLElement>('[data-caption]')!;
+  const defaultCaption = caption.textContent;
+  const parts = [...diagram.querySelectorAll<SVGElement>('[data-at]')];
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-story] .step')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const svg = diagram.querySelector('svg')!;
+  if (reduce) svg.pauseAnimations();
+
+  let current = -1;
+  function show(step: number) {
+    if (step === current) return;
+    current = step;
+    diagram.dataset.current = String(step);
+    for (const el of parts) {
+      const at = Number(el.dataset.at);
+      const wasOn = el.classList.contains('on');
+      el.classList.toggle('on', at <= step);
+      el.classList.toggle('fresh', !wasOn && at === step && el.classList.contains('node'));
+    }
+    steps.forEach((s) => s.classList.toggle('active', Number(s.dataset.step) === step));
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) show(Number((e.target as HTMLElement).dataset.step));
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => io.observe(s));
+  show(0);
+
+  for (const node of diagram.querySelectorAll<SVGGElement>('.node')) {
+    const reveal = () => { if (node.classList.contains('on')) { caption.textContent = node.dataset.detail!; caption.classList.add('live'); } };
+    const reset = () => { caption.textContent = defaultCaption; caption.classList.remove('live'); };
+    node.addEventListener('mouseenter', reveal);
+    node.addEventListener('focus', reveal);
+    node.addEventListener('click', reveal);
+    node.addEventListener('mouseleave', reset);
+    node.addEventListener('blur', reset);
+  }
+</script>
