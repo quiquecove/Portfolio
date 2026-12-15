@@ -7,7 +7,7 @@ const nodes = [
   { id: 'react', x: 20, y: 170, w: 124, title: 'React', sub: 'Module Federation', step: 1, hot: false,
     detail: 'Frontend en React con Module Federation: cada parte de la interfaz se despliega por separado.' },
   { id: 'ms', x: 200, y: 170, w: 140, title: 'Microservicios', sub: 'Java 17, Spring Boot', step: 1, hot: false,
-    detail: 'Microservicios Java 17 con Spring Boot. Aquí está la lógica de la plataforma de campañas.' },
+    detail: 'Microservicios Java 17 con Spring Boot. Aquí está la lógica de la plataforma de campañas publicitarias.' },
   { id: 'sql', x: 200, y: 300, w: 140, title: 'SQL Server', sub: 'permisos por rol', step: 2, hot: true,
     detail: 'Modelo de permisos por rol y operación: procedimientos almacenados, anotaciones de Spring y caché Caffeine.' },
   { id: 'bpm', x: 200, y: 40, w: 140, title: 'Aprobaciones', sub: 'jBPM embebido', step: 3, hot: true,
@@ -28,7 +28,7 @@ const wires = [
 ];
 
 const steps = [
-  { title: 'Una plataforma de campañas para un banco', text: 'Trabajo en las dos capas: la interfaz en React y los microservicios en Java que hay detrás.' },
+  { title: 'Una plataforma para la publicidad de un banco', text: 'Ahí el banco crea sus campañas publicitarias y las aprueba antes de lanzarlas. Trabajo en las dos capas: la interfaz en React y los microservicios en Java que hay detrás.' },
   { title: 'Quién puede hacer qué', text: 'Diseñé e implementé el modelo de permisos por rol y operación, con procedimientos almacenados en SQL Server y caché para no consultar la base de datos en cada petición.' },
   { title: 'Flujos de aprobación', text: 'Las campañas pasan por aprobaciones. Las orquesto con jBPM embebido dentro del propio servicio.' },
   { title: 'Todo se comunica por eventos', text: 'Los servicios no se llaman entre sí: publican eventos en Kafka, con esquemas Avro que garantizan que todos hablan el mismo idioma.' },

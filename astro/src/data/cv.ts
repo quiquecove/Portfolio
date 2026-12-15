@@ -10,7 +10,7 @@ export const experience = [
     when: '12/2025 – hoy',
     company: 'Cognodata',
     role: 'Junior Software Developer',
-    summary: 'Plataforma de gestión y gobierno de campañas para una entidad bancaria, en un equipo Scrum.',
+    summary: 'Plataforma de gestión y gobierno de campañas publicitarias para una entidad bancaria, en un equipo Scrum.',
   },
   {
     when: '03/2024 – 11/2024',
