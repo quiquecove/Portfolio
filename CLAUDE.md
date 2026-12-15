@@ -20,7 +20,7 @@ Propuesta B, "plano de arquitectura" (las tres propuestas estáticas originales 
 - La fuente de verdad del contenido es mi CV (`astro/public/cv/Enrique_Huerta_Lopez_CV.pdf`).
 
 ### Pendiente
-1. Añadir el proyecto **SaveIt** (está en mi otro equipo): descripción, tecnologías, enlace y minidiagrama.
+1. SaveIt ya está en `cv.ts` (código en el MacBook: `~/AndroidStudioProjects/SaveIt`). Falta el enlace: la web en Firebase Hosting (proyecto `saveit-3a9c9`) o un vídeo.
 2. Revisar los flujos de Fuel Master (inventado: Repostaje → Depósito → Registro) y Comprit-It.
 3. Confirmar que los textos del esquema de Cognodata se pueden contar públicamente.
 4. Terminar: workflow de GitHub Pages para Astro (sustituye al de Jekyll), mover Astro a la raíz o publicar desde `astro/`, y retirar el sitio antiguo.
