@@ -44,7 +44,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'SaveIt!',
-    description: 'Una app de finanzas que no se limita a apuntar gastos: te ayuda a gastar mejor. Te dice lo que de verdad te queda tras fijos y Bizums, convierte cada compra en horas de tu trabajo y congela los caprichos 48\u00a0h para que decidas en frío. Una única lógica en Kotlin Multiplatform mueve la app Android y la web.',
+    description: 'Una app de finanzas que no se limita a apuntar gastos: te ayuda a gastar mejor. Te dice lo que de verdad te queda tras fijos y Bizums, convierte cada compra en horas de tu trabajo y congela los caprichos 48\u00a0h para que decidas en frío. Una única lógica en Kotlin Multiplatform mueve la app Android y la web, y muy pronto también iOS.',
     stack: 'Kotlin Multiplatform, SQLDelight, Jetpack Compose, Glance, React, TypeScript, Firebase',
     flow: ['Android y web', 'Lógica KMP', 'SQLDelight', 'Firestore'],
   },
