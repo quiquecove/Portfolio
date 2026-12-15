@@ -43,6 +43,12 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: 'SaveIt!',
+    description: 'App de finanzas personales que mete fricción a propósito para gastar mejor: presupuesto 50/30/20 que descuenta fijos y Bizums, cada compra traducida a horas de trabajo y caprichos aparcados 48\u00a0h antes de poder comprarlos.',
+    stack: 'Kotlin Multiplatform, SQLDelight, Jetpack Compose, Glance, React, TypeScript, Firebase',
+    flow: ['Android y web', 'Lógica KMP', 'SQLDelight', 'Firestore'],
+  },
+  {
     name: 'Gestor de tickets',
     description: 'Una arquitectura de microservicios completa, montada para practicar lo que se usa en empresa. Cada servicio tiene su propia base de datos.',
     stack: 'Spring Boot, Eureka, Keycloak, Kafka, MySQL, Docker, Angular',
