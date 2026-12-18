@@ -26,4 +26,4 @@ Trabajo en una consultora. El portfolio solo enseña con detalle (código, captu
 ### Pendiente
 1. SaveIt ya está en `cv.ts` (código en el MacBook: `~/AndroidStudioProjects/SaveIt`). Falta el enlace: la web en Firebase Hosting (proyecto `saveit-3a9c9`) o un vídeo.
 2. Revisar los flujos de Fuel Master (inventado: Repostaje → Depósito → Registro) y Comprit-It.
-3. Terminar: workflow de GitHub Pages para Astro (sustituye al de Jekyll), mover Astro a la raíz o publicar desde `astro/`, y retirar el sitio antiguo.
+3. Publicación: `.github/workflows/deploy-astro.yml` construye `astro/` y publica `astro/dist` en GitHub Pages en cada push a `master`. Falta retirar los ficheros del sitio antiguo de la raíz (ya no se publican).
