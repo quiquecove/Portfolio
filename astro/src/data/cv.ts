@@ -5,31 +5,32 @@ export const links = {
   cv: 'cv/Enrique_Huerta_Lopez_CV.pdf',
 };
 
-// Confidencialidad: el trabajo para clientes se describe en términos genéricos.
-// Sin nombres de clientes, capturas, código ni arquitecturas internas.
+// Confidencialidad: se puede contar empresa, puesto, sector, tecnologías, rol y logros.
+// Nunca el cliente final, capturas, código ni esquemas reales de su sistema.
 export const experience = [
   {
     when: '12/2025 – hoy',
     company: 'Cognodata',
     role: 'Junior Software Developer',
-    summary: 'Plataforma web de gestión para una empresa del sector financiero, en un equipo Scrum.',
+    summary: 'Desarrollo full stack de una plataforma de gestión para el sector bancario, en un equipo Scrum con Azure DevOps.',
     highlights: [
-      'Desarrollo full stack: microservicios en Java y Spring Boot y frontend en React.',
-      'Diseño de un modelo de permisos por rol y de flujos de aprobación.',
-      'Comunicación entre servicios con eventos y trazabilidad de las acciones de usuario.',
-      'Más cobertura de tests y menos deuda técnica, con CI/CD y documentación técnica.',
+      'Microservicios con Java 17 y Spring Boot, y frontend en React con Module Federation.',
+      'Diseñé e implementé el modelo de permisos por rol y operación: procedimientos almacenados en SQL Server, anotaciones de Spring y caché Caffeine.',
+      'Flujos de aprobación con jBPM embebido, integrado de forma asíncrona con Kafka (Avro y Schema Registry).',
+      'Auditoría de las acciones de usuario mediante eventos Kafka.',
+      'Calidad y entrega: incidencias de Sonar y PMD, más cobertura con JUnit, Mockito y JaCoCo, Azure Pipelines y despliegue en OpenShift y Kubernetes.',
     ],
-    stack: 'Java 17, Spring Boot, Kafka, SQL Server, React, Kubernetes',
+    stack: 'Java 17, Spring Boot, Kafka, jBPM, SQL Server, React, OpenShift, Kubernetes',
   },
   {
     when: '03/2024 – 11/2024',
     company: 'Deloitte',
     role: 'Junior Delivery Analyst',
-    summary: 'Aplicación de gestión para un cliente de consultoría, de principio a fin.',
+    summary: 'Desarrollo end-to-end de una aplicación de gestión y detección de fraude.',
     highlights: [
-      'Desarrollo end-to-end con Angular y NodeJS, participando en decisiones de arquitectura.',
-      'Pipelines de CI/CD en Jenkins y gestión del repositorio de código.',
-      'Mantenimiento y refactorización de servicios en Python/Django.',
+      'Frontend en Angular y backend en NodeJS, participando en las decisiones de arquitectura.',
+      'Administración del repositorio y pipelines de CI/CD con Jenkins.',
+      'Traspaso técnico, mantenimiento evolutivo y refactorización de servicios en Python/Django.',
     ],
     stack: 'Angular, NodeJS, Python, Django, Jenkins',
   },
@@ -56,14 +57,11 @@ export type Project = {
   stack: string;
   flow: string[];
   link?: { href: string; label: string };
-  /** El destacado se cuenta en el esquema del inicio y no se repite en la rejilla. */
-  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
     name: 'SaveIt!',
-    featured: true,
     description: 'Una app de finanzas que no se limita a apuntar gastos: te ayuda a gastar mejor. Te dice lo que de verdad te queda tras fijos y Bizums, convierte cada compra en horas de tu trabajo y congela los caprichos 48\u00a0h para que decidas en frío. Una única lógica en Kotlin Multiplatform mueve la app Android y la web, y muy pronto también iOS.',
     stack: 'Kotlin Multiplatform, SQLDelight, Jetpack Compose, Glance, React, TypeScript, Firebase',
     flow: ['Android y web', 'Lógica KMP', 'SQLDelight', 'Firestore'],

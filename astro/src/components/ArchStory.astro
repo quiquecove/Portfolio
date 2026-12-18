@@ -2,45 +2,44 @@
 import { links } from '../data/cv';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-// Esquema de SaveIt!, proyecto personal hecho en mi tiempo libre.
-// Nada de este esquema procede de proyectos de clientes.
+// Lo que sé hacer, dibujado como piezas de una arquitectura de referencia.
+// Es un esquema genérico propio: NO representa el sistema de ningún cliente.
 // Cada pieza aparece en el paso indicado por `step`.
 const nodes = [
-  { id: 'android', x: 20, y: 110, w: 130, title: 'Android', sub: 'Jetpack Compose', step: 1, hot: false,
-    detail: 'App Android nativa con Jetpack Compose.' },
-  { id: 'web', x: 20, y: 230, w: 130, title: 'Web', sub: 'React, TypeScript', step: 1, hot: false,
-    detail: 'Web en React y TypeScript que usa la misma lógica compilada a Kotlin/JS.' },
-  { id: 'kmp', x: 220, y: 170, w: 150, title: 'Lógica común', sub: 'Kotlin Multiplatform', step: 2, hot: true,
-    detail: 'Una única lógica en Kotlin Multiplatform para todas las plataformas: se escribe y se prueba una vez.' },
-  { id: 'rules', x: 220, y: 40, w: 150, title: 'Reglas de gasto', sub: 'dinero libre, 48 h', step: 3, hot: true,
-    detail: 'Calcula lo que de verdad te queda tras gastos fijos y Bizums, traduce cada compra a horas de trabajo y congela los caprichos 48 h.' },
-  { id: 'db', x: 220, y: 300, w: 150, title: 'SQLDelight', sub: 'SQL tipado', step: 4, hot: false,
-    detail: 'Persistencia con SQLDelight: consultas SQL que generan código Kotlin con tipos.' },
-  { id: 'firestore', x: 450, y: 170, w: 150, title: 'Firestore', sub: 'Firebase', step: 5, hot: false,
-    detail: 'Los datos se sincronizan con Firebase Firestore.' },
-  { id: 'widget', x: 20, y: 10, w: 130, title: 'Widget', sub: 'Glance', step: 6, hot: true,
-    detail: 'Widget de pantalla de inicio en Android hecho con Glance.' },
-  { id: 'ios', x: 20, y: 330, w: 130, title: 'iOS', sub: 'próximamente', step: 6, hot: false,
-    detail: 'La siguiente plataforma: iOS reutilizará la misma lógica común.' },
+  { id: 'api', x: 220, y: 170, w: 150, title: 'APIs y servicios', sub: 'Java 17, Spring Boot', step: 1, hot: true,
+    detail: 'En el trabajo, microservicios Java 17 y Spring Boot a diario. En casa, el gestor de tickets y BeRated: gateway, Eureka y un servicio por dominio.' },
+  { id: 'sec', x: 220, y: 40, w: 150, title: 'Seguridad', sub: 'Spring Security, Keycloak', step: 2, hot: true,
+    detail: 'Diseñé un modelo de permisos por rol y operación en el trabajo. Keycloak con JWT y roles en mis proyectos de microservicios.' },
+  { id: 'data', x: 220, y: 300, w: 150, title: 'Datos', sub: 'SQL Server, MySQL', step: 3, hot: false,
+    detail: 'Procedimientos almacenados en SQL Server y caché con Caffeine en el trabajo. MySQL por servicio en el gestor de tickets y SQLDelight en SaveIt!.' },
+  { id: 'events', x: 450, y: 170, w: 150, title: 'Eventos', sub: 'Kafka, Avro', step: 4, hot: false,
+    detail: 'Kafka con Avro y Schema Registry en el trabajo, también para auditar acciones de usuario. Kafka en el gestor de tickets y en BeRated.' },
+  { id: 'bpm', x: 450, y: 40, w: 150, title: 'Procesos', sub: 'jBPM', step: 4, hot: true,
+    detail: 'Flujos de aprobación con jBPM embebido, integrados de forma asíncrona con Kafka.' },
+  { id: 'web', x: 20, y: 110, w: 130, title: 'Web', sub: 'React, Angular', step: 5, hot: false,
+    detail: 'React con Module Federation en el trabajo, Angular en Deloitte y en el gestor de tickets, React y TypeScript en la web de SaveIt!.' },
+  { id: 'mobile', x: 20, y: 230, w: 130, title: 'Móvil', sub: 'Kotlin, Compose', step: 5, hot: true,
+    detail: 'Apps Android con Kotlin y Jetpack Compose (BeRated, Comprit-It) y SaveIt!, con la lógica compartida en Kotlin Multiplatform.' },
+  { id: 'quality', x: 450, y: 300, w: 150, title: 'Calidad', sub: 'JUnit, Mockito, Sonar', step: 6, hot: false,
+    detail: 'Tests con JUnit, Mockito y JaCoCo, y corrección de incidencias de Sonar y PMD.' },
 ];
 
 const wires = [
-  { id: 'w-android', d: 'M150 140 H185 V190 H218', step: 2, async: false },
-  { id: 'w-web', d: 'M150 260 H185 V210 H218', step: 2, async: false },
-  { id: 'w-rules', d: 'M295 170 V102', step: 3, async: false },
-  { id: 'w-db', d: 'M295 230 V298', step: 4, async: false },
-  { id: 'w-sync', d: 'M370 200 H448', step: 5, async: true },
-  { id: 'w-widget', d: 'M85 70 V108', step: 6, async: false },
-  { id: 'w-ios', d: 'M150 360 H195 V220 H218', step: 6, async: false },
+  { id: 'w-sec', d: 'M295 170 V102', step: 2, async: false },
+  { id: 'w-data', d: 'M295 230 V298', step: 3, async: false },
+  { id: 'w-events', d: 'M370 200 H448', step: 4, async: true },
+  { id: 'w-bpm', d: 'M525 100 V168', step: 4, async: true },
+  { id: 'w-web', d: 'M150 140 H185 V190 H218', step: 5, async: false },
+  { id: 'w-mobile', d: 'M150 260 H185 V210 H218', step: 5, async: false },
 ];
 
 const steps = [
-  { title: 'Una app de finanzas que te ayuda a gastar mejor', text: 'SaveIt! es mi proyecto personal más grande. No se limita a apuntar gastos: te ayuda a decidir mejor antes de gastar. Funciona en Android y en la web.' },
-  { title: 'Una sola lógica para todas las plataformas', text: 'Toda la lógica de negocio está en Kotlin Multiplatform. La app Android y la web en React usan exactamente el mismo código.' },
-  { title: 'Reglas que cambian cómo gastas', text: 'Te dice lo que de verdad te queda tras fijos y Bizums, convierte cada compra en horas de tu trabajo y congela los caprichos 48 horas para que decidas en frío.' },
-  { title: 'Datos con tipos, no con cadenas', text: 'La persistencia va con SQLDelight: escribo SQL y obtengo código Kotlin con tipos, así los errores salen al compilar y no en producción.' },
-  { title: 'Sincronizado en la nube', text: 'Los datos se sincronizan con Firebase Firestore, para tenerlos en cualquiera de tus dispositivos.' },
-  { title: 'Y sigue creciendo', text: 'Ya tiene widget de Android hecho con Glance, y la próxima parada es iOS, reutilizando la misma lógica común.' },
+  { title: 'Backends con Java y Spring Boot', text: 'Es lo que hago a diario: APIs REST y microservicios con Java 17 y Spring Boot. Fuera del trabajo monto arquitecturas completas para practicar lo que se usa en empresa.' },
+  { title: 'Quién puede hacer qué', text: 'Diseño seguridad y permisos: un modelo por rol y operación en el trabajo, y Spring Security y Keycloak con JWT en mis proyectos.' },
+  { title: 'Datos bien modelados', text: 'SQL Server con procedimientos almacenados, MySQL y caché para no castigar la base de datos en cada petición.' },
+  { title: 'Eventos y procesos', text: 'Servicios que se comunican por eventos con Kafka, Avro y Schema Registry, y flujos de aprobación orquestados con jBPM.' },
+  { title: 'Y la parte que se ve', text: 'Frontend con React y Angular, y apps móviles con Kotlin y Jetpack Compose. En SaveIt! comparto la lógica entre Android y web con Kotlin Multiplatform.' },
+  { title: 'Hasta producción, y por debajo', text: 'CI/CD con Azure Pipelines y Jenkins, Docker, OpenShift y Kubernetes, y tests con JUnit y Mockito. Debajo, mi base de técnico en sistemas y redes.' },
 ];
 ---
 
@@ -52,7 +51,7 @@ const steps = [
         <span class="line"><span>Diseño y construyo</span></span>
         <span class="line"><span>software de punta a punta.</span></span>
       </h1>
-      <p class="lead">Desarrollador full stack con Java, Spring Boot, React y Kotlin en Madrid. Baja y te enseño por dentro una app que he hecho yo.</p>
+      <p class="lead">Desarrollador full stack en Cognodata, Madrid. Java, Spring Boot, Kafka, React, Angular y Kotlin. Baja y te enseño lo que sé hacer.</p>
       <div class="actions">
         <a class="btn" href={base + links.cv} target="_blank" rel="noopener">Descargar CV</a>
         <a class="btn ghost" href={links.github} target="_blank" rel="noopener">GitHub</a>
@@ -72,15 +71,15 @@ const steps = [
   <div class="stage">
     <figure class="diagram" data-diagram data-current="0">
       <svg viewBox="0 0 640 400" role="img" aria-labelledby="arch-title">
-        <title id="arch-title">Esquema de SaveIt!, mi app personal de finanzas</title>
+        <title id="arch-title">Lo que sé hacer, dibujado como piezas de una arquitectura</title>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" fill="#1C2A24" />
           </marker>
         </defs>
 
-        <rect class="zone" x="200" y="20" width="190" height="366" rx="6" pathLength="1" data-at="6" />
-        <text class="zone-label" x="212" y="380" data-at="6">Módulo compartido (KMP)</text>
+        <rect class="zone" x="200" y="20" width="420" height="366" rx="6" pathLength="1" data-at="6" />
+        <text class="zone-label" x="212" y="380" data-at="6">Docker · OpenShift · Kubernetes · CI/CD</text>
 
         {wires.map((w) => (
           <path id={w.id} class:list={['wire', { async: w.async }]} d={w.d} pathLength="1" data-at={w.step} />
@@ -108,12 +107,12 @@ const steps = [
             ))}
           </g>
         ))}
-        <g class="packets sync" data-at="2">
-          <circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#w-android" /></animateMotion></circle>
-          <circle r="4"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite"><mpath href="#w-web" /></animateMotion></circle>
+        <g class="packets sync" data-at="5">
+          <circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#w-web" /></animateMotion></circle>
+          <circle r="4"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite"><mpath href="#w-mobile" /></animateMotion></circle>
         </g>
       </svg>
-      <figcaption data-caption>Pasa el ratón por una pieza para ver qué hice en ella.</figcaption>
+      <figcaption data-caption>Pasa el ratón por una pieza para ver dónde lo he aplicado.</figcaption>
     </figure>
   </div>
 </section>

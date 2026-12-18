@@ -11,7 +11,7 @@ import { experience, education, projects, links } from '../data/cv';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Enrique Huerta López · Desarrollador full stack</title>
-  <meta name="description" content="Desarrollador full stack en Madrid: Java y Spring Boot, React, Angular y Kotlin. Proyectos personales y experiencia." />
+  <meta name="description" content="Desarrollador full stack en Madrid: Java y Spring Boot, Kafka, React, Angular y Kotlin." />
 </head>
 <body>
   <header class="top wrap">
@@ -28,7 +28,7 @@ import { experience, education, projects, links } from '../data/cv';
 
     <section id="experiencia" class="wrap block">
       <h2>Experiencia</h2>
-      <p class="note">Por confidencialidad, describo el trabajo para clientes sin nombres, capturas ni detalles internos. Lo que enseño con código está en mis proyectos personales.</p>
+      <p class="note">Por confidencialidad no nombro a los clientes ni enseño capturas o código del trabajo. El código que se puede ver está en mis proyectos personales.</p>
       <div class="exp">
         {experience.map((e) => (
           <article>
@@ -51,10 +51,10 @@ import { experience, education, projects, links } from '../data/cv';
     </section>
 
     <section id="proyectos" class="wrap block">
-      <h2>Más proyectos</h2>
+      <h2>Proyectos</h2>
       <p class="note">Proyectos personales y académicos, hechos fuera del trabajo.</p>
       <div class="projects">
-        {projects.filter((p) => !p.featured).map((p) => <ProjectCard project={p} />)}
+        {projects.map((p) => <ProjectCard project={p} />)}
       </div>
     </section>
   </main>
@@ -62,7 +62,7 @@ import { experience, education, projects, links } from '../data/cv';
   <footer id="contacto" class="contact">
     <div class="wrap">
       <h2>¿Hablamos?</h2>
-      <p>Estoy en Madrid y abierto a conversaciones sobre backend, frontend y apps multiplataforma.</p>
+      <p>Estoy en Madrid y abierto a conversaciones sobre backend, microservicios, frontend y apps multiplataforma.</p>
       <div class="links">
         <a class="btn" href={`mailto:${links.email}`}>{links.email}</a>
         <a class="btn ghost" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
