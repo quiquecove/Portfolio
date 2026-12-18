@@ -10,8 +10,8 @@ import { experience, education, projects, links } from '../data/cv';
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Enrique Huerta López · Desarrollador backend</title>
-  <meta name="description" content="Desarrollador backend Java y Spring Boot en Madrid. Microservicios, Kafka y jBPM para banca." />
+  <title>Enrique Huerta López · Desarrollador full stack</title>
+  <meta name="description" content="Desarrollador full stack en Madrid: Java y Spring Boot, React, Angular y Kotlin. Proyectos personales y experiencia." />
 </head>
 <body>
   <header class="top wrap">
@@ -28,6 +28,7 @@ import { experience, education, projects, links } from '../data/cv';
 
     <section id="experiencia" class="wrap block">
       <h2>Experiencia</h2>
+      <p class="note">Por confidencialidad, describo el trabajo para clientes sin nombres, capturas ni detalles internos. Lo que enseño con código está en mis proyectos personales.</p>
       <div class="exp">
         {experience.map((e) => (
           <article>
@@ -35,6 +36,8 @@ import { experience, education, projects, links } from '../data/cv';
             <h3>{e.company}</h3>
             <p class="role">{e.role}</p>
             <p>{e.summary}</p>
+            {e.highlights.length > 0 && <ul>{e.highlights.map((h) => <li>{h}</li>)}</ul>}
+            <p class="stack">{e.stack}</p>
           </article>
         ))}
       </div>
@@ -48,9 +51,10 @@ import { experience, education, projects, links } from '../data/cv';
     </section>
 
     <section id="proyectos" class="wrap block">
-      <h2>Proyectos</h2>
+      <h2>Más proyectos</h2>
+      <p class="note">Proyectos personales y académicos, hechos fuera del trabajo.</p>
       <div class="projects">
-        {projects.map((p) => <ProjectCard project={p} />)}
+        {projects.filter((p) => !p.featured).map((p) => <ProjectCard project={p} />)}
       </div>
     </section>
   </main>
@@ -58,7 +62,7 @@ import { experience, education, projects, links } from '../data/cv';
   <footer id="contacto" class="contact">
     <div class="wrap">
       <h2>¿Hablamos?</h2>
-      <p>Estoy en Madrid y abierto a conversaciones sobre backend, microservicios y sistemas orientados a eventos.</p>
+      <p>Estoy en Madrid y abierto a conversaciones sobre backend, frontend y apps multiplataforma.</p>
       <div class="links">
         <a class="btn" href={`mailto:${links.email}`}>{links.email}</a>
         <a class="btn ghost" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
@@ -78,12 +82,16 @@ import { experience, education, projects, links } from '../data/cv';
 
   .block { padding-top: 64px; padding-bottom: 96px; }
   .exp { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); background: var(--base); }
-  .exp article { padding: 24px; border-right: 1.5px solid var(--ink); }
+  .exp article { padding: 24px; border-right: 1.5px solid var(--ink); display: flex; flex-direction: column; }
   .exp article:last-child { border-right: 0; }
   .when { font-size: 14px; color: var(--muted); }
   .exp h3 { font-size: 24px; margin: 4px 0 2px; }
   .role { font-size: 15px; margin: 0 0 12px; }
   .exp p { margin: 0 0 8px; font-size: 15.5px; }
+  .exp ul { margin: 0 0 12px; padding-left: 18px; font-size: 15px; }
+  .exp li { margin-bottom: 4px; }
+  .exp .stack { font-size: 14px; color: var(--muted); margin-top: auto; }
+  .note { color: var(--muted); max-width: 60ch; margin: -8px 0 28px; font-size: 16px; }
 
   .sub { margin-top: 72px; font-size: 28px; }
   .edu { list-style: none; margin: 0; padding: 0; }

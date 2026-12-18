@@ -5,24 +5,41 @@ export const links = {
   cv: 'cv/Enrique_Huerta_Lopez_CV.pdf',
 };
 
+// Confidencialidad: el trabajo para clientes se describe en términos genéricos.
+// Sin nombres de clientes, capturas, código ni arquitecturas internas.
 export const experience = [
   {
     when: '12/2025 – hoy',
     company: 'Cognodata',
     role: 'Junior Software Developer',
-    summary: 'Plataforma de gestión y gobierno de campañas publicitarias para una entidad bancaria, en un equipo Scrum.',
+    summary: 'Plataforma web de gestión para una empresa del sector financiero, en un equipo Scrum.',
+    highlights: [
+      'Desarrollo full stack: microservicios en Java y Spring Boot y frontend en React.',
+      'Diseño de un modelo de permisos por rol y de flujos de aprobación.',
+      'Comunicación entre servicios con eventos y trazabilidad de las acciones de usuario.',
+      'Más cobertura de tests y menos deuda técnica, con CI/CD y documentación técnica.',
+    ],
+    stack: 'Java 17, Spring Boot, Kafka, SQL Server, React, Kubernetes',
   },
   {
     when: '03/2024 – 11/2024',
     company: 'Deloitte',
     role: 'Junior Delivery Analyst',
-    summary: 'Aplicación de gestión y detección de fraude con Angular y NodeJS, pipelines en Jenkins y mantenimiento de servicios en Python/Django.',
+    summary: 'Aplicación de gestión para un cliente de consultoría, de principio a fin.',
+    highlights: [
+      'Desarrollo end-to-end con Angular y NodeJS, participando en decisiones de arquitectura.',
+      'Pipelines de CI/CD en Jenkins y gestión del repositorio de código.',
+      'Mantenimiento y refactorización de servicios en Python/Django.',
+    ],
+    stack: 'Angular, NodeJS, Python, Django, Jenkins',
   },
   {
     when: '03/2022 – 06/2022',
     company: 'EQA',
     role: 'Soporte IT',
     summary: 'Resolución de incidencias técnicas y soporte a usuarios.',
+    highlights: [],
+    stack: 'Sistemas y redes',
   },
 ];
 
@@ -39,11 +56,14 @@ export type Project = {
   stack: string;
   flow: string[];
   link?: { href: string; label: string };
+  /** El destacado se cuenta en el esquema del inicio y no se repite en la rejilla. */
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
     name: 'SaveIt!',
+    featured: true,
     description: 'Una app de finanzas que no se limita a apuntar gastos: te ayuda a gastar mejor. Te dice lo que de verdad te queda tras fijos y Bizums, convierte cada compra en horas de tu trabajo y congela los caprichos 48\u00a0h para que decidas en frío. Una única lógica en Kotlin Multiplatform mueve la app Android y la web, y muy pronto también iOS.',
     stack: 'Kotlin Multiplatform, SQLDelight, Jetpack Compose, Glance, React, TypeScript, Firebase',
     flow: ['Android y web', 'Lógica KMP', 'SQLDelight', 'Firestore'],
