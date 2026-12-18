@@ -97,3 +97,56 @@ export const projects: Project[] = [
     link: { href: 'https://www.youtube.com/watch?v=FgKghjGOmec', label: 'Ver el vídeo' },
   },
 ];
+
+export type Milestone = {
+  when: string;
+  kind: 'formación' | 'trabajo' | 'proyecto';
+  title: string;
+  place?: string;
+  text: string;
+  prize?: string;
+};
+
+// Trayectoria (página /trayectoria). Mismo criterio de confidencialidad que la experiencia.
+export const timeline: Milestone[] = [
+  {
+    when: '2020 – 2022', kind: 'formación', title: 'CFGM Sistemas Microinformáticos y Redes', place: 'CES Afuera',
+    text: 'Configurar y mantener Windows y Linux, montar y gestionar redes locales, diagnosticar hardware y software y aplicar seguridad informática básica. Es la base de sistemas que sigo usando cuando despliego.',
+    prize: 'Nota media 9,45',
+  },
+  {
+    when: '03/2022 – 06/2022', kind: 'trabajo', title: 'Soporte IT', place: 'EQA',
+    text: 'Incidencias de software y hardware, asistencia remota y presencial, gestión de solicitudes y documentación de procedimientos técnicos.',
+  },
+  {
+    when: '2022 – 2024', kind: 'formación', title: 'CFGS Desarrollo de Aplicaciones Multiplataforma', place: 'Universidad Europea',
+    text: 'Programación en Java, Kotlin y JavaScript, apps móviles y web, bases de datos, diseño de interfaces y metodologías ágiles.',
+    prize: 'Nota media 9 · Matrícula de Honor en Multimedia y en el TFC',
+  },
+  {
+    when: '06/2023', kind: 'proyecto', title: 'Fuel Master', place: 'Proyecto integrador DAM y Gestión Deportiva',
+    text: 'App en Java Swing para gestionar el depósito de combustible del campo de golf La Finca.',
+    prize: 'Mejor proyecto integrador STEAM 2022-23',
+  },
+  {
+    when: '03/2024 – 11/2024', kind: 'trabajo', title: 'Junior Delivery Analyst', place: 'Deloitte',
+    text: 'Empecé en prácticas y me quedé. Desarrollo end-to-end de una aplicación de detección de fraude con Angular y NodeJS, gestión del repositorio y pipelines con Jenkins. Asumí además servicios en Python/Django tras un traspaso técnico.',
+  },
+  {
+    when: '06/2024', kind: 'proyecto', title: 'BeRated', place: 'Proyecto de fin de ciclo DAM',
+    text: 'Red social Android en la que los votos de otros usuarios cambian tu puntuación. Kotlin y Jetpack Compose sobre microservicios Spring Boot con Keycloak y Kafka. Hecho en pareja con Fernando Aguilar Pozo.',
+    prize: 'Doble Matrícula de Honor',
+  },
+  {
+    when: '09/2024 – en pausa', kind: 'formación', title: 'Grado en Ingeniería de Software', place: 'U-TAD',
+    text: 'En pausa desde mi incorporación al trabajo.',
+  },
+  {
+    when: '12/2025 – hoy', kind: 'trabajo', title: 'Junior Software Developer', place: 'Cognodata',
+    text: 'Full stack en una plataforma de gestión para el sector bancario: microservicios Java 17 y Spring Boot, React, Kafka y jBPM, con despliegue en OpenShift y Kubernetes.',
+  },
+  {
+    when: 'Siempre', kind: 'proyecto', title: 'Proyectos personales', place: 'En mi tiempo libre',
+    text: 'Aprendo construyendo: SaveIt! con Kotlin Multiplatform, un gestor de tickets con microservicios, Comprit-It en Android y más.',
+  },
+];

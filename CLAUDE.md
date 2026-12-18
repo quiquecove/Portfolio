@@ -13,7 +13,8 @@ Propuesta B, "plano de arquitectura" (las tres propuestas estáticas originales 
 ### Confidencialidad (obligatorio)
 Trabajo en una consultora. El portfolio solo enseña con detalle (código, capturas, esquemas) proyectos personales hechos en mi tiempo libre. De la experiencia laboral sí se cuenta: empresa, puesto, sector, tecnologías concretas, rol y logros. Nunca: el cliente final, capturas, código ni esquemas reales de su sistema. El esquema del inicio es genérico y no debe reproducir la arquitectura de ningún cliente.
 - Cada proyecto tiene un minidiagrama que se anima al pasar el ratón (`src/components/ProjectCard.astro`). Sin bolita encima de las cajas: al usuario no le gustó.
-- Todo el contenido (experiencia, formación, proyectos, enlaces) está en `src/data/cv.ts`.
+- Todo el contenido (experiencia, formación, proyectos, trayectoria, enlaces) está en `src/data/cv.ts`.
+- `src/pages/trayectoria.astro`: el timeline del sitio antiguo rehecho con este estilo (línea que se dibuja con el scroll, hitos alternos por tipo: formación, trabajo, proyecto).
 - Respeta `prefers-reduced-motion`.
 
 ### Notas técnicas
