@@ -8,9 +8,13 @@ El portfolio antiguo (raíz del repo: `index.html`, `css/`, `js/`, `piratebay/`�
 Propuesta B, "plano de arquitectura" (las tres propuestas estáticas originales están en `propuestas/`), con movimiento al estilo de zulik.co pero aplicado a un perfil backend:
 - Fondo de papel cuadriculado, tinta verde oscura `#1C2A24`, amarillo `#FFD84D` para marcar lo que he hecho yo, naranja `#E8590C` para los eventos.
 - Tipografía única: Archivo variable (anchura 112–125 % en titulares).
-- El inicio es un esquema de la plataforma de Cognodata que se construye al hacer scroll en 6 pasos (`src/components/ArchStory.astro`). Hover/foco en una pieza muestra qué hice en ella.
+- El inicio es un "esquema de capacidades": una arquitectura de referencia genérica (APIs, seguridad, datos, eventos, procesos, web, móvil, calidad, despliegue) que se construye al hacer scroll en 6 pasos (`src/components/ArchStory.astro`). Hover/foco en una pieza muestra dónde lo he aplicado. La web destaca lo que sé hacer, no un proyecto concreto.
+
+### Confidencialidad (obligatorio)
+Trabajo en una consultora. El portfolio solo enseña con detalle (código, capturas, esquemas) proyectos personales hechos en mi tiempo libre. De la experiencia laboral sí se cuenta: empresa, puesto, sector, tecnologías concretas, rol y logros. Nunca: el cliente final, capturas, código ni esquemas reales de su sistema. El esquema del inicio es genérico y no debe reproducir la arquitectura de ningún cliente.
 - Cada proyecto tiene un minidiagrama que se anima al pasar el ratón (`src/components/ProjectCard.astro`). Sin bolita encima de las cajas: al usuario no le gustó.
-- Todo el contenido (experiencia, formación, proyectos, enlaces) está en `src/data/cv.ts`.
+- Todo el contenido (experiencia, formación, proyectos, trayectoria, enlaces) está en `src/data/cv.ts`.
+- `src/pages/trayectoria.astro`: el timeline del sitio antiguo rehecho con este estilo (línea que se dibuja con el scroll, hitos alternos por tipo: formación, trabajo, proyecto).
 - Respeta `prefers-reduced-motion`.
 
 ### Notas técnicas
@@ -22,5 +26,4 @@ Propuesta B, "plano de arquitectura" (las tres propuestas estáticas originales 
 ### Pendiente
 1. SaveIt ya está en `cv.ts` (código en el MacBook: `~/AndroidStudioProjects/SaveIt`). Falta el enlace: la web en Firebase Hosting (proyecto `saveit-3a9c9`) o un vídeo.
 2. Revisar los flujos de Fuel Master (inventado: Repostaje → Depósito → Registro) y Comprit-It.
-3. Confirmar que los textos del esquema de Cognodata se pueden contar públicamente.
-4. Terminar: workflow de GitHub Pages para Astro (sustituye al de Jekyll), mover Astro a la raíz o publicar desde `astro/`, y retirar el sitio antiguo.
+3. Publicación: `.github/workflows/deploy-astro.yml` construye `astro/` y publica `astro/dist` en GitHub Pages en cada push a `master`. Falta retirar los ficheros del sitio antiguo de la raíz (ya no se publican).
