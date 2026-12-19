@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta B · Plano de arquitectura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --base: #F6F7F4;
+    --grid: #E4E8E2;
+    --ink: #1C2A24;
+    --muted: #5E6E66;
+    --line: #8FA39A;
+    --mark: #FFD84D;
+    --font: "Archivo", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55;
+    background-color: var(--base);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+  header.top .name { font-weight: 700; font-stretch: 112%; text-decoration: none; font-size: 18px; }
+  header.top nav { display: flex; gap: 26px; font-size: 15px; }
+  header.top nav a { text-decoration: none; }
+  header.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .hero { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; padding: 56px 0 88px; }
+  .hero h1 { font-stretch: 125%; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.0; letter-spacing: -0.02em; margin: 0 0 24px; }
+  .hero p { color: var(--muted); max-width: 44ch; margin: 0 0 28px; font-size: 18px; }
+  .btn { display: inline-block; padding: 12px 20px; background: var(--ink); color: var(--base); text-decoration: none; font-weight: 600; font-size: 15px; margin-right: 10px; }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn:hover { background: var(--mark); color: var(--ink); }
+
+  /* El elemento memorable: el plano de lo que construye hoy */
+  figure.diagram { margin: 0; background: var(--base); border: 1.5px solid var(--ink); padding: 18px 18px 12px; }
+  figure.diagram svg { width: 100%; height: auto; display: block; }
+  figure.diagram figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; font-stretch: 90%; }
+  .node rect { fill: var(--base); stroke: var(--ink); stroke-width: 1.5; }
+  .node.hot rect { fill: var(--mark); }
+  .node text { font-family: var(--font); font-size: 13px; fill: var(--ink); font-weight: 600; }
+  .node text.sub { font-weight: 400; font-size: 11px; fill: var(--muted); }
+  .wire { stroke: var(--ink); stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+  .wire.async { stroke-dasharray: 5 4; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+  .zone { fill: none; stroke: var(--line); stroke-dasharray: 2 4; }
+  .zone-label { font-family: var(--font); font-size: 11px; fill: var(--muted); }
+
+  section { padding: 0 0 96px; }
+  h2 { font-stretch: 125%; font-weight: 800; font-size: 32px; margin: 0 0 28px; letter-spacing: -0.01em; }
+  .exp { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); background: var(--base); }
+  .exp article { padding: 24px; border-right: 1.5px solid var(--ink); }
+  .exp article:last-child { border-right: 0; }
+  .exp .when { font-size: 14px; color: var(--muted); }
+  .exp h3 { font-stretch: 112%; font-size: 22px; margin: 4px 0 2px; }
+  .exp .role { font-size: 15px; margin: 0 0 12px; }
+  .exp p { margin: 0; font-size: 15.5px; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .project { background: var(--base); border: 1.5px solid var(--ink); padding: 24px; }
+  .project h3 { font-stretch: 112%; font-size: 22px; margin: 0 0 8px; }
+  .project p { margin: 0 0 14px; font-size: 16px; }
+  .project .parts { font-size: 14px; color: var(--muted); margin: 0; }
+  .project .prize { background: var(--mark); padding: 1px 6px; font-size: 14px; font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .exp { grid-template-columns: 1fr; }
+    .exp article { border-right: 0; border-bottom: 1.5px solid var(--ink); }
+    .exp article:last-child { border-bottom: 0; }
+    .projects { grid-template-columns: 1fr; }
+    header.top nav { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wire.async { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Enrique Huerta</a>
+    <nav><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Diseño y construyo backends para banca.</h1>
+      <p>Desarrollador Java y Spring Boot en Cognodata. Me ocupo de que los microservicios se coordinen, se auditen y lleguen a producción.</p>
+      <a class="btn" href="#">Descargar CV</a><a class="btn ghost" href="https://github.com/quiquecove">GitHub</a>
+    </div>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 620 360" role="img" aria-labelledby="dtitle">
+        <title id="dtitle">Esquema de la plataforma en la que trabajo: frontend React, microservicios Spring Boot, Kafka, jBPM, auditoría y SQL Server sobre OpenShift</title>
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1C2A24"/></marker></defs>
+        <rect class="zone" x="150" y="14" width="456" height="332" rx="4"/>
+        <text class="zone-label" x="162" y="34">OpenShift / Kubernetes RKE2</text>
+
+        <g class="node"><rect x="10" y="150" width="112" height="56"/><text x="22" y="175">React</text><text class="sub" x="22" y="192">Module Federation</text></g>
+        <g class="node"><rect x="180" y="150" width="130" height="56"/><text x="192" y="175">Microservicios</text><text class="sub" x="192" y="192">Spring Boot, Java 17</text></g>
+        <g class="node hot"><rect x="180" y="52" width="130" height="56"/><text x="192" y="77">Aprobaciones</text><text class="sub" x="192" y="94">jBPM embebido</text></g>
+        <g class="node"><rect x="380" y="150" width="120" height="56"/><text x="392" y="175">Kafka</text><text class="sub" x="392" y="192">Avro + Schema Registry</text></g>
+        <g class="node hot"><rect x="450" y="262" width="140" height="56"/><text x="462" y="287">Auditoría</text><text class="sub" x="462" y="304">eventos de usuario</text></g>
+        <g class="node hot"><rect x="180" y="262" width="130" height="56"/><text x="192" y="287">SQL Server</text><text class="sub" x="192" y="304">permisos por rol</text></g>
+
+        <path class="wire" d="M122 178 H178"/>
+        <path class="wire" d="M245 150 V110"/>
+        <path class="wire" d="M245 206 V260"/>
+        <path class="wire async" d="M310 178 H378"/>
+        <path class="wire async" d="M310 80 H440 V148"/>
+        <path class="wire async" d="M500 206 V260"/>
+      </svg>
+      <figcaption>Esquema simplificado de la plataforma en la que trabajo. En amarillo, las partes que he desarrollado; en discontinuo, la comunicación asíncrona.</figcaption>
+    </figure>
+  </div>
+
+  <section id="experiencia">
+    <h2>Experiencia</h2>
+    <div class="exp">
+      <article><div class="when">12/2025 – hoy</div><h3>Cognodata</h3><p class="role">Junior Software Developer</p><p>Microservicios para una entidad bancaria con jBPM, Kafka y despliegue en OpenShift.</p></article>
+      <article><div class="when">03/2024 – 11/2024</div><h3>Deloitte</h3><p class="role">Junior Delivery Analyst</p><p>Aplicación de detección de fraude con Angular y NodeJS, y pipelines en Jenkins.</p></article>
+      <article><div class="when">03/2022 – 06/2022</div><h3>EQA</h3><p class="role">Soporte IT</p><p>Incidencias técnicas y soporte a usuarios.</p></article>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    <div class="projects">
+      <div class="project"><h3>Gestor de tickets</h3><p>Una arquitectura de microservicios completa, montada para practicar lo que se usa en empresa.</p><p class="parts">API Gateway, Eureka, Keycloak, Kafka, MySQL por servicio, Angular</p></div>
+      <div class="project"><h3>BeRated</h3><p>Red social Android en la que los votos de otros usuarios cambian tu puntuación. <span class="prize">Matrícula de Honor</span></p><p class="parts">Kotlin, Jetpack Compose, Spring Boot, Keycloak, Kafka</p></div>
+      <div class="project"><h3>Comprit-It</h3><p>Listas de la compra con categorías, supermercados en el mapa e historial de gasto.</p><p class="parts">Kotlin, Jetpack Compose, Google Maps</p></div>
+      <div class="project"><h3>Fuel Master</h3><p>Control del depósito de combustible del campo de golf La Finca. <span class="prize">Mejor proyecto integrador 2022-23</span></p><p class="parts">Java Swing</p></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
