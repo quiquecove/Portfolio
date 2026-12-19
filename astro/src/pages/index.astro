@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import ArchStory from '../components/ArchStory.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Frame from '../components/Frame.astro';
+import StackBand from '../components/StackBand.astro';
 import { experience, education, projects, links } from '../data/cv';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
@@ -15,6 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <meta name="description" content="Desarrollador full stack en Madrid: Java y Spring Boot, Kafka, React, Angular y Kotlin." />
 </head>
 <body>
+  <Frame sections={[{ id: 'inicio', label: 'Inicio' }, { id: 'experiencia', label: 'Experiencia' }, { id: 'proyectos', label: 'Proyectos' }, { id: 'contacto', label: 'Contacto' }]} />
   <header class="top wrap">
     <a class="name" href="#">Enrique Huerta</a>
     <nav>
@@ -27,6 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   <main>
     <ArchStory />
+    <StackBand />
 
     <section id="experiencia" class="wrap block">
       <h2>Experiencia</h2>
@@ -58,7 +62,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <h2>Proyectos</h2>
       <p class="note">Proyectos personales y académicos, hechos fuera del trabajo.</p>
       <div class="projects">
-        {projects.map((p) => <ProjectCard project={p} />)}
+        {projects.map((p, i) => <ProjectCard project={p} featured={i === 0} />)}
       </div>
     </section>
   </main>
@@ -72,6 +76,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <a class="btn ghost" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href={links.github} target="_blank" rel="noopener">GitHub</a>
       </div>
+      <table class="cajetin" aria-label="Cajetín del plano">
+        <tr><th>Plano</th><td colspan="3">Portfolio de Enrique Huerta López</td></tr>
+        <tr><th>Autor</th><td>E. Huerta</td><th>Escala</th><td>1:1</td></tr>
+        <tr><th>Lugar</th><td>Madrid</td><th>Rev.</th><td>2026</td></tr>
+      </table>
     </div>
   </footer>
 </body>
@@ -104,6 +113,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .edu p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
 
   .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .projects > :global(:first-child) { grid-column: 1 / -1; }
 
   .contact { background: var(--ink); color: var(--base); padding: 96px 0; }
   .contact p { max-width: 52ch; font-size: 19px; color: #C5D0CA; margin: 0 0 28px; }
@@ -111,6 +121,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .contact .btn.ghost { background: transparent; color: var(--base); box-shadow: inset 0 0 0 1.5px var(--base); }
   .contact .btn.ghost:hover { background: var(--base); color: var(--ink); }
   .contact :focus-visible { outline-color: var(--mark); }
+  .contact .wrap { position: relative; }
+  .cajetin { position: absolute; right: var(--gutter); bottom: 0; border-collapse: collapse; font-size: 13px; color: #C5D0CA; }
+  .cajetin th, .cajetin td { border: 1px solid #5E6E66; padding: 6px 12px; text-align: left; }
+  .cajetin th { font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; color: var(--mark); }
 
   @media (max-width: 860px) {
     nav { display: none; }
@@ -119,6 +133,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     .exp article:last-child { border-bottom: 0; }
     .edu li { grid-template-columns: 1fr; gap: 2px; }
     .projects { grid-template-columns: 1fr; }
+    .cajetin { position: static; margin-top: 40px; }
     .wrap { padding-left: 20px; padding-right: 20px; }
   }
 </style>

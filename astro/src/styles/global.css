@@ -21,7 +21,9 @@ body {
 }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+:root { --maxw: 1360px; --gutter: 32px; }
+@media (min-width: 1280px) { :root { --gutter: 104px; } }
+.wrap { max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
 h1, h2, h3 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.015em; }
 h2 { font-size: clamp(30px, 3.4vw, 40px); margin: 0 0 32px; line-height: 1.05; }

@@ -43,7 +43,7 @@ const steps = [
 ];
 ---
 
-<section class="story" data-story>
+<section id="inicio" class="story" data-story>
   <div class="steps">
     <div class="step intro" data-step="0">
       <p class="hello">Hola, soy Enrique Huerta</p>
@@ -118,7 +118,7 @@ const steps = [
 </section>
 
 <style>
-  .story { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .story { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
   .step { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; max-width: 30rem; }
   .step h2 { font-size: clamp(28px, 3vw, 38px); margin: 6px 0 14px; }
   .step p { margin: 0; color: var(--muted); font-size: 18px; }
