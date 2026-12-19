@@ -1,0 +1,82 @@
+---
+// Marco de plano: borde, reglas en los márgenes, índice de secciones y cajetín de progreso.
+// Solo en pantallas anchas, donde los laterales quedaban vacíos.
+interface Props { sections?: { id: string; label: string }[] }
+const { sections = [] } = Astro.props;
+---
+
+<div class="frame" aria-hidden={sections.length === 0 ? 'true' : undefined}>
+  <div class="border"></div>
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="ruler left"></div>
+  <div class="ruler right"></div>
+
+  {sections.length > 0 && (
+    <nav class="index" aria-label="Secciones">
+      {sections.map((s, i) => (
+        <a href={`#${s.id}`} data-sec={s.id}><span class="n">{String(i + 1).padStart(2, '0')}</span><span class="l">{s.label}</span></a>
+      ))}
+    </nav>
+  )}
+
+  <div class="progress" aria-hidden="true">
+    <span class="y" data-y>Y 000</span>
+    <div class="track"><div class="fill" data-progress></div></div>
+    <span class="sheet">E. HUERTA · PORTFOLIO · REV. 2026</span>
+  </div>
+</div>
+
+<style>
+  .frame { display: none; }
+  @media (min-width: 1280px) {
+    .frame { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+  }
+  .border { position: absolute; inset: 14px; border: 1px solid var(--line); }
+  .corner { position: absolute; width: 22px; height: 22px; }
+  .corner::before, .corner::after { content: ''; position: absolute; background: var(--ink); }
+  .corner::before { width: 22px; height: 1.5px; top: 10px; }
+  .corner::after { width: 1.5px; height: 22px; left: 10px; }
+  .tl { top: 3px; left: 3px; } .tr { top: 3px; right: 3px; } .bl { bottom: 3px; left: 3px; } .br { bottom: 3px; right: 3px; }
+
+  .ruler { position: absolute; top: 14px; bottom: 14px; width: 10px;
+    background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 24px),
+                      repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 120px);
+    background-size: 6px 100%, 10px 100%; background-repeat: no-repeat; }
+  .ruler.left { left: 15px; }
+  .ruler.right { right: 15px; background-position: right top, right top; }
+
+  .index { position: absolute; left: 34px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; pointer-events: auto; }
+  .index a { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 12px; color: var(--muted); }
+  .index .n { width: 30px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--base); font-weight: 600; transition: background .3s, border-color .3s, color .3s; }
+  .index .l { opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s var(--ease); background: var(--base); padding: 1px 4px; }
+  .index a:hover .l, .index a:focus-visible .l, .index a.on .l { opacity: 1; transform: none; }
+  .index a.on .n { background: var(--mark); border-color: var(--ink); color: var(--ink); }
+  .index a:hover .n { border-color: var(--ink); color: var(--ink); }
+
+  .progress { position: absolute; right: 34px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+  .progress .y { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .track { width: 1.5px; height: 32vh; background: var(--grid); position: relative; }
+  .track .fill { position: absolute; inset: 0; background: var(--ink); transform-origin: top; transform: scaleY(0); }
+  .sheet { writing-mode: vertical-rl; letter-spacing: .14em; margin-top: 8px; }
+</style>
+
+<script>
+  const fill = document.querySelector<HTMLElement>('[data-progress]');
+  const y = document.querySelector<HTMLElement>('[data-y]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.frame .index a')];
+  const targets = links.map((a) => document.getElementById(a.dataset.sec!)).filter(Boolean) as HTMLElement[];
+
+  function update() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? scrollY / max : 0;
+    if (fill) fill.style.transform = `scaleY(${p})`;
+    if (y) y.textContent = `Y ${String(Math.round(p * 100)).padStart(3, '0')}`;
+    let current = targets[0]?.id;
+    for (const t of targets) if (t.getBoundingClientRect().top < innerHeight * 0.55) current = t.id;
+    if (max - scrollY < 4 && targets.length) current = targets[targets.length - 1].id;
+    links.forEach((a) => a.classList.toggle('on', a.dataset.sec === current));
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+</script>

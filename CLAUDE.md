@@ -15,6 +15,8 @@ Trabajo en una consultora. El portfolio solo enseña con detalle (código, captu
 - Cada proyecto tiene un minidiagrama que se anima al pasar el ratón (`src/components/ProjectCard.astro`). Sin bolita encima de las cajas: al usuario no le gustó.
 - Todo el contenido (experiencia, formación, proyectos, trayectoria, enlaces) está en `src/data/cv.ts`.
 - `src/pages/trayectoria.astro`: el timeline del sitio antiguo rehecho con este estilo (línea que se dibuja con el scroll, hitos alternos por tipo: formación, trabajo, proyecto).
+- Pantallas anchas (≥1280 px): marco de plano fijo (`src/components/Frame.astro`) con reglas, esquinas, índice de secciones a la izquierda y progreso de lectura a la derecha. Contenedor de hasta 1360 px (`--maxw`, `--gutter` en `global.css`).
+- Banda de tecnologías a todo el ancho bajo el inicio (`src/components/StackBand.astro`), SaveIt! como proyecto destacado a todo el ancho y cajetín de plano en el pie.
 - Respeta `prefers-reduced-motion`.
 
 ### Notas técnicas

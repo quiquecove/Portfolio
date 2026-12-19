@@ -1,0 +1,20 @@
+---
+// Banda a todo el ancho con las tecnologías que uso, en movimiento continuo.
+const stack = ['Java 17', 'Spring Boot', 'Kafka', 'Avro', 'jBPM', 'SQL Server', 'MySQL', 'Keycloak', 'React', 'Angular', 'TypeScript', 'Kotlin', 'Jetpack Compose', 'Kotlin Multiplatform', 'Docker', 'Kubernetes', 'OpenShift', 'Azure Pipelines', 'Jenkins', 'JUnit', 'Mockito', 'Linux', 'Redes'];
+---
+
+<section class="band" aria-label="Tecnologías con las que trabajo">
+  <ul class="track">
+    {[0, 1].map((k) => stack.map((t) => <li aria-hidden={k === 1 ? 'true' : undefined}>{t}</li>))}
+  </ul>
+</section>
+
+<style>
+  .band { background: var(--ink); color: var(--base); overflow: hidden; border-block: 1.5px solid var(--ink); }
+  .track { list-style: none; margin: 0; padding: 18px 0; display: flex; width: max-content; animation: slide 60s linear infinite; }
+  .band:hover .track { animation-play-state: paused; }
+  .track li { font-size: 22px; font-weight: 700; font-stretch: 118%; white-space: nowrap; padding: 0 22px; display: flex; align-items: center; gap: 44px; }
+  .track li::after { content: ''; width: 9px; height: 9px; background: var(--mark); transform: rotate(45deg); margin-left: 22px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+</style>
