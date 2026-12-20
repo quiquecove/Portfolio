@@ -157,8 +157,12 @@ const steps = [
   .node text.sub { font-weight: 400; font-size: 11.5px; fill: var(--muted); }
   .node.on .body { opacity: 1; transform: none; }
   .node.on .ghost { opacity: 0; }
-  .node.on { cursor: pointer; outline: none; }
-  .node.on:hover .body rect, .node.on:focus-visible .body rect { stroke-width: 3; }
+  .node { cursor: pointer; outline: none; }
+  .node .ghost { pointer-events: all; }
+  .node:hover .body rect, .node:focus-visible .body rect { stroke-width: 3; }
+  /* Antes de que el scroll la construya, la pieza se puede ver igualmente al pasar el ratón o con el foco */
+  .node:not(.on):hover .body, .node:not(.on):focus-visible .body { opacity: 1; transform: none; }
+  .node:not(.on):hover .ghost, .node:not(.on):focus-visible .ghost { opacity: 0; }
   .node.fresh .body rect { animation: pulse 1.2s var(--ease); }
   @keyframes pulse { 0% { stroke-width: 6; } 100% { stroke-width: 1.5; } }
 
@@ -220,7 +224,7 @@ const steps = [
   show(0);
 
   for (const node of diagram.querySelectorAll<SVGGElement>('.node')) {
-    const reveal = () => { if (node.classList.contains('on')) { caption.textContent = node.dataset.detail!; caption.classList.add('live'); } };
+    const reveal = () => { caption.textContent = node.dataset.detail!; caption.classList.add('live'); };
     const reset = () => { caption.textContent = defaultCaption; caption.classList.remove('live'); };
     node.addEventListener('mouseenter', reveal);
     node.addEventListener('focus', reveal);
