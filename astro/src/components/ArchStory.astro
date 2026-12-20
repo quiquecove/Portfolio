@@ -112,7 +112,7 @@ const steps = [
           <circle r="4"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite"><mpath href="#w-mobile" /></animateMotion></circle>
         </g>
       </svg>
-      <figcaption data-caption>Pasa el ratón por una pieza para ver dónde lo he aplicado.</figcaption>
+      <figcaption data-caption>Pasa el ratón por una pieza para ver dónde lo he aplicado. Haz clic para ir a su explicación.</figcaption>
     </figure>
   </div>
 </section>
@@ -228,7 +228,16 @@ const steps = [
     const reset = () => { caption.textContent = defaultCaption; caption.classList.remove('live'); };
     node.addEventListener('mouseenter', reveal);
     node.addEventListener('focus', reveal);
-    node.addEventListener('click', reveal);
+    // Clic (o Intro/Espacio) lleva al paso del recorrido que explica esa pieza
+    const goToStep = () => {
+      reveal();
+      const target = steps.find((s) => s.dataset.step === node.dataset.at);
+      target?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    };
+    node.addEventListener('click', goToStep);
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goToStep(); }
+    });
     node.addEventListener('mouseleave', reset);
     node.addEventListener('blur', reset);
   }
