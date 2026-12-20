@@ -74,19 +74,19 @@ export const projects: Project[] = [
     link: { href: 'img/ArquitecturaGestorTickets.jpg', label: 'Ver la arquitectura' },
   },
   {
+    name: 'Comprit-It',
+    description: 'Listas de la compra con categorías propias, supermercados en el mapa, historial filtrable y gráficos de gasto mensual.',
+    stack: 'Kotlin, Jetpack Compose, Google Maps',
+    flow: ['Lista', 'Compra', 'Historial', 'Excel'],
+    link: { href: 'https://youtu.be/y_ZC8MwJ25E', label: 'Ver el vídeo' },
+  },
+  {
     name: 'BeRated',
     description: 'Red social Android en la que los votos de otros usuarios cambian tu puntuación. Proyecto final del ciclo, hecho en pareja.',
     prize: 'Matrícula de Honor',
     stack: 'Kotlin, Jetpack Compose, Spring Boot, Keycloak, Kafka',
     flow: ['App Android', 'API Gateway', 'Microservicios', 'Kafka'],
     link: { href: 'https://1drv.ms/p/s!AruU7d44n9hUlMt0mmFr4QJw36HPCA', label: 'Ver la presentación' },
-  },
-  {
-    name: 'Comprit-It',
-    description: 'Listas de la compra con categorías propias, supermercados en el mapa, historial filtrable y gráficos de gasto mensual.',
-    stack: 'Kotlin, Jetpack Compose, Google Maps',
-    flow: ['Lista', 'Compra', 'Historial', 'Excel'],
-    link: { href: 'https://youtu.be/y_ZC8MwJ25E', label: 'Ver el vídeo' },
   },
   {
     name: 'Fuel Master',
